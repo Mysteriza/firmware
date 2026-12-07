@@ -111,22 +111,22 @@ static const char *ESPRESSIF_OUIS[] = {
 
 // ── Name/SSID patterns (uppercased substring match) ──────────────
 static const char *SSID_PATTERNS[] = {
-    "IPC-", "IPCAM", "WEBCAM", "WIFICAM", "HDWIFI", "SMARTCAM", "TAPO", "V380",
-    "ICSEE", "CAMHI", "YCC365", "SRICAM", "ANSJER", "HISEEU", "XMEYE", "WYZE",
-    "EZVIZ", "IMOU", "REOLINK", "FOSCAM", "HIKVISION", "DAHUA", "MI CAMERA", "XIAOMICAM",
-    "MIBO", "DVR", "NVR", "ONVIF", "DOORBELL", "RING-", "BLINK", "SECURITY CAM",
-    "SPY CAM", "HIDDEN CAM", "C1C",
+    "IPC-",     "IPCAM",     "WEBCAM",    "WIFICAM",      "HDWIFI",  "SMARTCAM",   "TAPO",
+    "V380",     "ICSEE",     "CAMHI",     "YCC365",       "SRICAM",  "ANSJER",     "HISEEU",
+    "XMEYE",    "WYZE",      "EZVIZ",     "IMOU",         "REOLINK", "FOSCAM",     "HIKVISION",
+    "DAHUA",    "MI CAMERA", "XIAOMICAM", "MIBO",         "DVR",     "NVR",        "ONVIF",
+    "DOORBELL", "RING-",     "BLINK",     "SECURITY CAM", "SPY CAM", "HIDDEN CAM", "C1C",
 };
 static const char *BLE_CAM_PATTERNS[] = {
-    "IPC", "IPCAM", "CAM-", "-CAM", "CAMERA", "TAPO", "V380", "ICSEE",
-    "TUYA", "WYZE", "EZVIZ", "IMOU", "REOLINK", "HIKVISION", "DAHUA", "XIAOFANG",
-    "DOORBELL", "DVR", "NVR", "ONVIF", "WIFICAM",
+    "IPC",   "IPCAM",    "CAM-",     "-CAM",  "CAMERA", "TAPO",    "V380",
+    "ICSEE", "TUYA",     "WYZE",     "EZVIZ", "IMOU",   "REOLINK", "HIKVISION",
+    "DAHUA", "XIAOFANG", "DOORBELL", "DVR",   "NVR",    "ONVIF",   "WIFICAM",
 };
 static const char *BLE_AUD_PATTERNS[] = {
-    "MICROPHONE", "MICROFONO", "LAVALIER", "LAPEL", "WIRELESS MIC", " MIC", "MIC-", "LAV-",
-    "JABRA", "POLY", "PLANTRONIC", "BOSE", "SENNHEI", "SHURE", "RODE", "RECORD",
-    "DICTAPHONE", "DICTAFONE", "AKG", "HARMAN", "JBL", "TASCAM", "SARAMON", "BOYA",
-    "HOLLYLAND", "COMICA", "TAKSTAR", "SAMSON", "BEHRINGER", "YAMAHA", "LINE 6", "GN AUDIO",
+    "MICROPHONE", "MICROFONO", "LAVALIER",   "LAPEL",  "WIRELESS MIC", " MIC",   "MIC-",    "LAV-",
+    "JABRA",      "POLY",      "PLANTRONIC", "BOSE",   "SENNHEI",      "SHURE",  "RODE",    "RECORD",
+    "DICTAPHONE", "DICTAFONE", "AKG",        "HARMAN", "JBL",          "TASCAM", "SARAMON", "BOYA",
+    "HOLLYLAND",  "COMICA",    "TAKSTAR",    "SAMSON", "BEHRINGER",    "YAMAHA", "LINE 6",  "GN AUDIO",
 };
 
 #define ARR_LEN(a) ((int)(sizeof(a) / sizeof((a)[0])))
@@ -146,7 +146,10 @@ static bool inOuiTable(const char *table[], int len, const String &oui) {
 
 static String ouiFromMacStr(const String &mac) {
     // Accepts "AA:BB:CC:..." or "AA-BB-CC-..." → "AABBCC" (uppercased)
-    String m = mac; m.toUpperCase(); m.replace(":", ""); m.replace("-", "");
+    String m = mac;
+    m.toUpperCase();
+    m.replace(":", "");
+    m.replace("-", "");
     if (m.length() < 6) return "";
     return m.substring(0, 6);
 }
@@ -208,25 +211,28 @@ static void hd_wifi_scan() {
 
         int score = 0;
         String why;
-        String up = ssid; up.toUpperCase();
+        String up = ssid;
+        up.toUpperCase();
 
         if (inOuiTable(CAM_OUIS, ARR_LEN(CAM_OUIS), oui)) {
-            score += 3; why += "OUI:camera-vendor | ";
+            score += 3;
+            why += "OUI:camera-vendor | ";
         } else if (inOuiTable(ESPRESSIF_OUIS, ARR_LEN(ESPRESSIF_OUIS), oui)) {
-            score += 1; why += "OUI:espressif | ";
+            score += 1;
+            why += "OUI:espressif | ";
         }
         if (!hidden) {
             score += patternScore(up, SSID_PATTERNS, ARR_LEN(SSID_PATTERNS), &why);
         } else {
-            score += 1; why += "hidden-SSID | ";
+            score += 1;
+            why += "hidden-SSID | ";
         }
 
         if (score >= 2) {
             HiddenDevice d;
             d.name = (hidden ? String("[hidden] ") : String("")) + mac + "  " + String(rssi) + "dBm";
-            d.detail = String("WiFi SUSPECT\nSSID: ") + (hidden ? "(hidden)" : ssid) +
-                       "\nBSSID: " + mac + "\nCh: " + String(ch) + "  RSSI: " + String(rssi) +
-                       "dBm\nWhy: " + why +
+            d.detail = String("WiFi SUSPECT\nSSID: ") + (hidden ? "(hidden)" : ssid) + "\nBSSID: " + mac +
+                       "\nCh: " + String(ch) + "  RSSI: " + String(rssi) + "dBm\nWhy: " + why +
                        "\nVerify: RTSP port 554 / ONVIF 8000";
             devs.push_back(d);
         }
@@ -256,6 +262,7 @@ static void hd_ble_scan() {
     std::vector<HiddenDevice> devs;
     for (int i = 0; i < total; i++) {
         const NimBLEAdvertisedDevice *dev = results.getDevice(i);
+        if (!dev) continue;
         String name = String(dev->getName().c_str());
         String mac = String(dev->getAddress().toString().c_str());
         String oui = ouiFromMacStr(mac);
@@ -264,15 +271,19 @@ static void hd_ble_scan() {
         int score = 0;
         String why;
         if (inOuiTable(CAM_OUIS, ARR_LEN(CAM_OUIS), oui)) {
-            score += 3; why += "OUI:camera-vendor | ";
+            score += 3;
+            why += "OUI:camera-vendor | ";
         }
         if (inOuiTable(AUDIO_OUIS, ARR_LEN(AUDIO_OUIS), oui)) {
-            score += 3; why += "OUI:audio-vendor | ";
+            score += 3;
+            why += "OUI:audio-vendor | ";
         }
         if (inOuiTable(ESPRESSIF_OUIS, ARR_LEN(ESPRESSIF_OUIS), oui)) {
-            score += 1; why += "OUI:espressif | ";
+            score += 1;
+            why += "OUI:espressif | ";
         }
-        String up = name; up.toUpperCase();
+        String up = name;
+        up.toUpperCase();
         if (!name.isEmpty()) {
             int s = patternScore(up, BLE_CAM_PATTERNS, ARR_LEN(BLE_CAM_PATTERNS), &why);
             if (s == 0) s = patternScore(up, BLE_AUD_PATTERNS, ARR_LEN(BLE_AUD_PATTERNS), &why);
@@ -283,8 +294,7 @@ static void hd_ble_scan() {
             HiddenDevice d;
             d.name = (name.isEmpty() ? mac : name) + "  " + String(rssi) + "dBm";
             d.detail = String("BLE SUSPECT\nName: ") + (name.isEmpty() ? "(unknown)" : name) +
-                       "\nMAC: " + mac + "\nRSSI: " + String(rssi) +
-                       "dBm\nWhy: " + why +
+                       "\nMAC: " + mac + "\nRSSI: " + String(rssi) + "dBm\nWhy: " + why +
                        "\nMic hits = wireless/BT mic\n(2.4G analog mics need RF sweep)";
             devs.push_back(d);
         }
@@ -298,27 +308,21 @@ static void hd_ble_scan() {
 // ── Info ─────────────────────────────────────────────────────────
 static void hd_about() {
     displayInfo(
-        String("Hidden Device Detector\n") +
-        "Heuristic WiFi+BLE scan\n" +
-        "Signals: vendor OUI (IEEE),\n" +
-        "SSID/adv-name patterns,\n" +
-        "hidden SSID, ESP chips\n" +
-        "--------------------\n" +
-        "LIMITS: suspects, not proof.\n" +
-        "No RF sweep (CC1101) yet:\n" +
-        "analog 1.2G/2.4G cams and\n" +
-        "offline mics invisible.\n" +
-        "ALWAYS verify physically",
-        true);
+        String("Hidden Device Detector\n") + "Heuristic WiFi+BLE scan\n" + "Signals: vendor OUI (IEEE),\n" +
+            "SSID/adv-name patterns,\n" + "hidden SSID, ESP chips\n" + "--------------------\n" +
+            "LIMITS: suspects, not proof.\n" + "No RF sweep (CC1101) yet:\n" + "analog 1.2G/2.4G cams and\n" +
+            "offline mics invisible.\n" + "ALWAYS verify physically",
+        true
+    );
 }
 
 // ── Menu ─────────────────────────────────────────────────────────
 void hidden_devices() {
     options = {
-        {"WiFi Scan",  hd_wifi_scan },
-        {"BLE Scan",   hd_ble_scan  },
-        {"Info",       hd_about     },
-        {"Main Menu",  []() { returnToMenu = true; }},
+        {"WiFi Scan", hd_wifi_scan                 },
+        {"BLE Scan",  hd_ble_scan                  },
+        {"Info",      hd_about                     },
+        {"Main Menu", []() { returnToMenu = true; }},
     };
     loopOptions(options, MENU_TYPE_SUBMENU, "Hidden Devices");
 }

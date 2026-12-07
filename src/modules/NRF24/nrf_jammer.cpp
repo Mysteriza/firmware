@@ -85,6 +85,7 @@ static const jamMode modes[] = {
 };
 
 static void shuffleChannels(uint8_t *arr, size_t count) {
+    if (count < 2) return;
     for (size_t i = count - 1; i > 0; i--) {
         size_t j = esp_random() % (i + 1);
         uint8_t tmp = arr[i];
