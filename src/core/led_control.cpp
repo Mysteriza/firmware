@@ -779,7 +779,9 @@ void ledSetup() {
 void ledEffects(bool enable) {
     if (enable) {
         if (ledEffectTaskHandle == NULL) {
-            xTaskCreate(ledEffectTask, "LedEffect", 2048, NULL, 1, &ledEffectTaskHandle);
+            // FastLED.show() drives RMT on the S3 and needs more than 2 KiB of stack;
+            // 2 KiB intermittently tripped the stack canary at boot with a non-solid effect.
+            xTaskCreate(ledEffectTask, "LedEffect", 8192, NULL, 1, &ledEffectTaskHandle);
         }
     } else {
         if (ledEffectTaskHandle != NULL) {
