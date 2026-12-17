@@ -135,7 +135,7 @@ bool rf_encode_came_twee(const RfCodes& in, std::vector<int>& out) {
         manchester_half_reset(enc_state);
 
         // Manchester encode
-        uint8_t man_bits[200];
+        uint8_t man_bits[200] = {};
         int man_idx = 0;
         bool mid_bit = false;
         bool need_mid = false;

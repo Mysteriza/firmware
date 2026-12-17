@@ -51,7 +51,11 @@ ManchesterEvent manchester_event_for(bool level, unsigned int dur,
 }
 
 #if !defined(LITE_VERSION)
+#if defined(__GNUC__) || defined(__clang__)
+extern "C" void rf_stream_memory_fail(void) __attribute__((noreturn));
+#else
 extern "C" void rf_stream_memory_fail(void);
+#endif
 bool rf_manchester_advance(RfManchesterState state, RfManchesterEvent event,
                            RfManchesterState *next_state, bool *data) {
     static const uint8_t transitions[] = {49, 1, 1, 1, 1, 1, 0, 1, 18, 1, 3, 1, 49, 1, 1, 1, 18, 1, 1, 1};

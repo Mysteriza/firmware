@@ -3,6 +3,7 @@
 #if !defined(LITE_VERSION)
 #include "../rf_stream_internal.h"
 #include "../rf_keeloq_core.h"
+#include <inttypes.h>
 #include "rf_vehicle_support.h"
 #define PSA_PROTOCOL_NAME "PSA"
 
@@ -1228,11 +1229,8 @@ void rf_stream_protocol_decoder_psa_feed(void* context, bool level, uint32_t dur
                 if(tolerance < PSA_TOLERANCE_50) {
                     manchester_input = ((level ^ 1) & 0x7f) << 1;
                 } else if(duration >= PSA_TE_LONG_250 && duration < PSA_TE_LONG_300) {
-                    if(level == 0) {
-                        manchester_input = 6;
-                    } else {
-                        manchester_input = 4;
-                    }
+                    // The surrounding !level branch guarantees a low level here.
+                    manchester_input = 6;
                 } else {
                     return;
                 }
@@ -1322,12 +1320,12 @@ RfStreamProtocolStatus rf_stream_protocol_decoder_psa_serialize(
 
         char key1_str[20];
         uint64_t key1 = ((uint64_t)instance->key1_high << 32) | instance->key1_low;
-        snprintf(key1_str, sizeof(key1_str), "%016llX", key1);
+        snprintf(key1_str, sizeof(key1_str), "%016" PRIX64, (uint64_t)key1);
         if(!rf_record_write_string_cstr(flipper_format, FF_KEY, key1_str)) break;
 
         char key2_str[20];
         uint64_t key2 = ((uint64_t)instance->key2_high << 32) | instance->key2_low;
-        snprintf(key2_str, sizeof(key2_str), "%016llX", key2);
+        snprintf(key2_str, sizeof(key2_str), "%016" PRIX64, (uint64_t)key2);
         if(!rf_record_write_string_cstr(flipper_format, "Key_2", key2_str)) break;
 
         uint32_t val_field = instance->validation_field;

@@ -24,7 +24,13 @@ extern "C" {
 void rf_stream_memory_begin(void);
 jmp_buf *rf_stream_memory_jump(void);
 void rf_stream_memory_finish(void *keep);
-void rf_stream_memory_fail(void);
+#if defined(__GNUC__) || defined(__clang__)
+#define RF_STREAM_NORETURN __attribute__((noreturn))
+#else
+#define RF_STREAM_NORETURN
+#endif
+// Always longjmps or aborts; callers never continue after a failed check.
+RF_STREAM_NORETURN void rf_stream_memory_fail(void);
 void *rf_stream_malloc(size_t n);
 void *rf_stream_calloc(size_t n, size_t size);
 void *rf_stream_realloc(void *p, size_t n);

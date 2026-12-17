@@ -3,6 +3,7 @@
 #if !defined(LITE_VERSION)
 #include "../rf_stream_internal.h"
 #include "../rf_keeloq_core.h"
+#include <inttypes.h>
 #include "rf_vehicle_support.h"
 #define KIA_PROTOCOL_V6_NAME "Kia V6"
 
@@ -729,7 +730,7 @@ RfStreamProtocolStatus kia_protocol_decoder_v6_serialize(
         uint64_t key_data = ((uint64_t)instance->stored_part1_high << 32) |
                             instance->stored_part1_low;
         char key_str[20];
-        snprintf(key_str, sizeof(key_str), "%016llX", key_data);
+        snprintf(key_str, sizeof(key_str), "%016" PRIX64, (uint64_t)key_data);
         if(!rf_record_write_string_cstr(flipper_format, FF_KEY, key_str)) break;
 
         if(rf_stream_serialize_fields(

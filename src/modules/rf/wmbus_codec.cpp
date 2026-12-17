@@ -268,7 +268,7 @@ static void records(const std::vector<uint8_t> &b, size_t pos, std::vector<std::
                 "Value: %.12g %s (function %u)",
                 value * std::pow(10.0, exponent),
                 unit,
-                (dif >> 4) & 3
+                unsigned((dif >> 4) & 3)
             );
             lines.push_back(text);
         }

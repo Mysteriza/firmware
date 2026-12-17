@@ -3,6 +3,7 @@
 #if !defined(LITE_VERSION)
 #include "../rf_stream_internal.h"
 #include "../rf_keeloq_core.h"
+#include <inttypes.h>
 #define SUBGHZ_PROTOCOL_STAR_LINE_NAME "Star Line"
 
 typedef struct RfStreamProtocolDecoderStarLine RfStreamProtocolDecoderStarLine;
@@ -322,12 +323,9 @@ bool rf_stream_protocol_star_line_create_data(
     instance->generic.cnt = cnt;
     instance->manufacture_name = manufacture_name;
     instance->generic.data_count_bit = 64;
-    bool res = rf_stream_protocol_star_line_gen_data(instance, btn);
-    if(res) {
-        return RfStreamProtocolStatusOk ==
+    return rf_stream_protocol_star_line_gen_data(instance, btn) &&
+           RfStreamProtocolStatusOk ==
                rf_stream_block_generic_serialize(&instance->generic, flipper_format, preset);
-    }
-    return res;
 }
 
 /**
@@ -392,7 +390,7 @@ static RfStreamProtocolStatus rf_stream_protocol_encoder_star_line_serialize(
         }
 
         char key_str[20];
-        snprintf(key_str, sizeof(key_str), "%016llX", instance->generic.data);
+        snprintf(key_str, sizeof(key_str), "%016" PRIX64, (uint64_t)instance->generic.data);
         if(!rf_record_insert_or_update_string_cstr(flipper_format, FF_KEY, key_str)) {
             break;
         }
@@ -799,7 +797,7 @@ RfStreamProtocolStatus rf_stream_protocol_decoder_star_line_serialize(
         }
 
         char key_str[20];
-        snprintf(key_str, sizeof(key_str), "%016llX", instance->generic.data);
+        snprintf(key_str, sizeof(key_str), "%016" PRIX64, (uint64_t)instance->generic.data);
         if(!rf_record_insert_or_update_string_cstr(flipper_format, FF_KEY, key_str)) {
             break;
         }

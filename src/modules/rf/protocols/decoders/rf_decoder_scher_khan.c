@@ -3,6 +3,7 @@
 #if !defined(LITE_VERSION)
 #include "../rf_stream_internal.h"
 #include "../rf_keeloq_core.h"
+#include <inttypes.h>
 #define SUBGHZ_PROTOCOL_SCHER_KHAN_NAME "Scher-Khan"
 
 typedef struct RfStreamProtocolDecoderScherKhan RfStreamProtocolDecoderScherKhan;
@@ -360,7 +361,7 @@ RfStreamProtocolStatus rf_stream_protocol_decoder_scher_khan_serialize(
         }
 
         char key_str[20];
-        snprintf(key_str, sizeof(key_str), "%016llX", instance->generic.data);
+        snprintf(key_str, sizeof(key_str), "%016" PRIX64, (uint64_t)instance->generic.data);
         if(!rf_record_insert_or_update_string_cstr(flipper_format, FF_KEY, key_str)) {
             break;
         }
