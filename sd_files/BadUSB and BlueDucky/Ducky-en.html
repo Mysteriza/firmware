@@ -50,6 +50,14 @@ text-decoration: none;
 color: #ffffff;
 }
 
+a:focus-visible,
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 2px;
+}
+
 a:active {
 font-weight: bold;
 text-decoration: none;
@@ -255,7 +263,7 @@ color: #ffffff; /* Cor do texto dentro do input */
   width: 100%; /* Reduz a largura para 90% da tela */
   background-color: #6a0aca;
   padding: 5px; /* Diminui o padding para reduzir o espaço interno */
-  box-shadow: -2px -14px 24px -8px #6d24ccbf;
+  box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.35);
   z-index: 9999;
   height: 190px; /* Ajusta a altura para um valor menor */
   margin: 0 auto 0 auto; /* Centraliza a div horizontalmente */
@@ -344,7 +352,7 @@ color: #ffffff; /* Cor do texto dentro do input */
     width: 99.8%; /* Ajusta a largura para 90% da largura da tela ==============ARRUMAR===================*/
     left: 0.2%; /* Centraliza o .fixed-header horizontalmente */
     padding: 0%; /* Ajusta o padding para telas menores */
-    box-shadow: -2px -10px 18px -5px #6d24ccbf; /* Ajusta o box-shadow para não ficar excessivo */
+    box-shadow: 0 -6px 16px rgba(0, 0, 0, 0.3); /* Ajusta o box-shadow para não ficar excessivo */
     font-size: 12px; /* Ajusta o tamanho da fonte para telas menores */
     margin-bottom: 19px;
     margin: 0 auto 0 auto; /* Centraliza a div horizontalmente */
@@ -386,7 +394,7 @@ color: #ffffff; /* Cor do texto dentro do input */
 		<div class="fixed-header">								
 			<b>Output:</b><br />
 			<font size="2" style="color:#e6e9e5"><i>Your badUSB payload will be here. At the end of the process, click "Save", and the download will automatically start. You can also edit manually the script before download.</i></font>
-			<textarea id="output" rows="4" cols="50" placeholder="Here your Payload..."></textarea>
+			<textarea id="output" rows="4" cols="50" placeholder="Here your Payload..." aria-label="Payload output"></textarea>
 			<div class="blocchetto btn">
 				<button id="tastoSalva" class="tasto-save">Save As...</button>
 			</div>
@@ -423,7 +431,7 @@ color: #ffffff; /* Cor do texto dentro do input */
 				<b>Remark (REM):</b><br />
 				<font size="2" style="color:#bbbdba"><i><mark>REM</mark> is short for Remark and adds a comment to the payload, like a title, the target OS, the functioning of a command or the author's name.</i></font>
 				<div class="blocchetto">
-					<textarea id="input" rows="4" cols="50" placeholder="Type your text here."></textarea>
+					<textarea id="input" rows="4" cols="50" placeholder="Type your text here." aria-label="Remark text"></textarea>
 				</div>
 				<div class="blocchetto btn">
 					<table border="0" width="100%">
@@ -442,7 +450,7 @@ color: #ffffff; /* Cor do texto dentro do input */
 				<font size="2" style="color:#bbbdba"><i><mark>STRING</mark> injects keystrokes, or "types", the given characters (a-z, 0-9, punctuation & specials).<br />
 					<mark>ALTCODE</mark> is used instead of <mark>STRING</mark>, to print text string using "ALT+Numpad" method. It works even if non-US keyboard layout is selected</i></font>
 				<div class="blocchetto">
-					<textarea id="inputz" rows="4" cols="50" placeholder="Type your text here."></textarea>
+					<textarea id="inputz" rows="4" cols="50" placeholder="Type your text here." aria-label="String text"></textarea>
 				</div>
 				<div class="blocchetto btn">
 					<table border="0" width="100%">
@@ -489,7 +497,7 @@ color: #ffffff; /* Cor do texto dentro do input */
 				</div>
 				<div class="blocchetto">
 					<button id="bottoneAltchar">ALTCHAR</button>
-					<input id="charInput" type="number" maxlength="4" placeholder="Code">
+					<input id="charInput" type="number" maxlength="4" placeholder="Code" aria-label="ALT code">
 				</div>
 			</div>
 			

@@ -42,6 +42,7 @@
     .navbtn.ok::before{content:"";width:16px;height:16px;border-radius:100%;background:var(--accent)}
     .navbtn.ok:hover::before{background:#031018}
     .tiny{font-size:12px;color:var(--muted)}
+    button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </style>
 </head>
 <body>
@@ -66,7 +67,7 @@
   <main>
     <section id="log" aria-live="polite" aria-label="Saída da porta serial"></section>
     <footer class="toolbar">
-      <input id="input" class="grow" type="text" placeholder="Digite um comando e pressione Enter…" autocomplete="off" />
+      <input id="input" class="grow" type="text" placeholder="Digite um comando e pressione Enter…" aria-label="Comando serial" autocomplete="off" />
       <label class="hint"><input id="chkCR" type="checkbox" checked /> CR</label>
       <label class="hint"><input id="chkLF" type="checkbox" checked /> LF</label>
       <button id="btnSend">Send</button>
@@ -116,8 +117,8 @@
               </div>
             </div>
             <div class="tiny" style="margin-top:8px">
-              Arrows = Navigation • OK = Select • Back = ⟲ • Pg↑/Pg↓ • M = Long press<br>
-              keys: ←↑→↓ / Enter / Backspace / PageUp / PageDown / M • R = Reload
+              Arrows: navigation. OK: select. Back: ⟲. PgUp/PgDown. M: long press<br>
+              keys: ←↑→↓ / Enter / Backspace / PageUp / PageDown / M. R: reload
             </div>
           </div>
         </div>

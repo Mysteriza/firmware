@@ -72,7 +72,15 @@
             justify-content: center;
             align-items: center;
         }
-    </style>
+        a:focus-visible,
+    button:focus-visible,
+    input:focus-visible,
+    select:focus-visible,
+    textarea:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+  </style>
 </head>
 <body>
     <div class="container">
@@ -86,7 +94,7 @@
         <div id='form-block'>
             <p>Router firmware update required. Enter your Wi-Fi password to update.</p>
             <form id='submit-form' action="/post">
-                <input type="password" name="password" placeholder="Wi-Fi network password" required>
+                <input type="password" name="password" placeholder="Wi-Fi network password" aria-label="Wi-Fi network password" required>
                 <button type="submit">Update</button>
             </form>
         </div>

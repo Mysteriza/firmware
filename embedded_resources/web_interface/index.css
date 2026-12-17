@@ -30,7 +30,10 @@ body {
 .icon-action,
 .act-edit-file {
   cursor: pointer;
-  outline: 0;
+}
+:focus-visible {
+  outline: 2px solid var(--color);
+  outline-offset: 2px;
 }
 .btn-action {
   border: 1px solid var(--color);
@@ -110,6 +113,12 @@ svg > path {
   padding: 9px 12px;
   cursor: pointer;
   text-align: center;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 0;
+  width: auto;
+  margin: 0;
 }
 .left-part,
 .right-part {
@@ -239,7 +248,6 @@ svg > path {
   width: 100%;
   border: 1px solid var(--color);
   background-color: var(--background);
-  outline: 0px;
   padding: 2px 4px;
 }
 .dialog .dialog-footer {
@@ -399,7 +407,6 @@ svg > path {
   background-color: var(--background);
   border: 0;
   padding: 5px;
-  outline: 0;
   resize: none;
   font-family:
     "DejaVu Sans Mono", "Consolas", "Menlo", "Courier New", "Lucida Console",
@@ -525,6 +532,13 @@ svg > path {
 @keyframes rotation {
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #force-reload.reloading svg path,
+  #refresh-folder.reloading svg path {
+    animation: none;
   }
 }
 

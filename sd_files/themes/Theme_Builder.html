@@ -48,8 +48,6 @@
         .header h1 {
             font-size: 2.5rem;
             margin-bottom: 10px;
-            text-transform: uppercase;
-            letter-spacing: 2px;
         }
 
         .preview-section {
@@ -97,8 +95,7 @@
         }
 
         .preview-bar .placeholder:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 10px var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
         }
 
         .color-display {
@@ -186,9 +183,16 @@
             height: 8px;
             border-radius: 5px;
             background: var(--background-color);
-            outline: none;
             -webkit-appearance: none;
             border: 1px solid var(--primary-color);
+        }
+
+        input[type="range"]:focus-visible,
+        button:focus-visible,
+        .upload-button:focus-visible,
+        #downloadLink:focus-visible {
+            outline: 2px solid var(--primary-color);
+            outline-offset: 2px;
         }
 
         input[type="range"]::-webkit-slider-thumb {
@@ -233,7 +237,7 @@
             border: 1px solid var(--primary-color);
             text-align: center;
             position: relative;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
         }
 
         .image-input.drag-over {
@@ -257,7 +261,7 @@
             border: 2px dashed var(--primary-color);
             border-radius: var(--border-radius);
             cursor: pointer;
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
             font-size: 0.9rem;
             color: var(--primary-color);
             min-height: 60px;
@@ -315,13 +319,11 @@
             cursor: pointer;
             font-size: 1rem;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
             width: 100%;
             max-width: 300px;
             margin: 20px auto;
             display: block;
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         button:hover {
@@ -338,10 +340,8 @@
             border-radius: var(--border-radius);
             margin-top: 20px;
             font-weight: 600;
-            transition: all 0.3s ease;
+            transition: background-color 0.3s ease, color 0.3s ease;
             border: 1px solid var(--primary-color);
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         #downloadLink:hover {
@@ -363,7 +363,7 @@
             padding: 30px;
             border-radius: var(--border-radius);
             background: var(--background-color);
-            transition: all 0.3s ease;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
             cursor: pointer;
             margin-bottom: 15px;
         }
@@ -405,13 +405,12 @@
             background: var(--background-color);
             border-radius: var(--border-radius);
             cursor: move;
-            transition: transform 0.2s ease;
+            transition: box-shadow 0.2s ease;
             border: 1px solid var(--primary-color);
         }
 
         .unassigned-image:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 10px var(--primary-color);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
         }
 
         .unassigned-image img {
@@ -567,7 +566,7 @@
                     <label>${name}</label>
                     <input type="file" id="file-${name}" accept="image/png, image/jpeg, image/bmp" onchange="handleFileSelection(event, '${name}')">
                     <label for="file-${name}" class="upload-button">
-                        <img class="image-preview">
+                        <img class="image-preview" alt="">
                         <span class="icon">📁</span>
                         <span class="upload-text">Choose file</span>
                     </label>
